@@ -138,7 +138,7 @@ python predict.py weights/cub_k16_seed1.pt bird.jpg parts.png --mapping cub_k8.j
 
 ```bibtex
 @inproceedings{jang2027linpart,
-  title     = {LinPart: Unsupervised Part Discovery with a Single Linear Head},
+  title     = {{LinPart}: Unsupervised Part Discovery with a Single Linear Head},
   author    = {Jang, Seungwoo and Kim, Kwangsu},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2027}
