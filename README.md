@@ -66,7 +66,6 @@ All benchmarks share one recipe: the six losses have coefficient 1, and the head
 | `--parts K` | number of parts (default: 16 on CUB, 11 on NABirds, 50 on the others) |
 | `--seed S` | random seed (default: 1); the paper reports seeds 1–3 |
 | `--image-size 224` | smaller inputs on PartImageNet-OOD and PASCAL-Part (default: 448) |
-| `--hidden UNITS` | MLP head with one hidden layer instead of the linear head; the paper trains these heads with smaller learning rates, on average 0.03, 0.02 and 0.015 for 256, 512 and 1024 units (`--set lr=0.03`) |
 | `--evaluate` | score the final head on the test images |
 | `--set NAME=VALUE ...` | change settings of `linpart/config.py`; `--set l_cons=0`, for example, removes the warp consistency loss |
 | `--workers N` | processes that load images (default: 4); with 0, loading needs no shared memory, which Docker limits |

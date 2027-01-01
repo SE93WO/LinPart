@@ -21,9 +21,6 @@ def main():
     parser.add_argument("--parts", type=int, help=f"number of parts K (default: {defaults})")
     parser.add_argument("--seed", type=int, default=1, help="random seed (default: 1)")
     parser.add_argument("--image-size", type=int, choices=[224, 448], help="for ood and pascal (default: 448)")
-    parser.add_argument("--hidden", type=int, default=0, metavar="UNITS",
-                        help="use an MLP head with one hidden layer of this size; it needs a smaller learning rate, "
-                             "see README.md")
     parser.add_argument("--set", nargs="+", default=[], metavar="NAME=VALUE",
                         help="change settings of linpart/config.py, for example --set l_cons=0 'aug_scale=(0.5, 1.5)'")
     parser.add_argument("--evaluate", action="store_true", help="score the final head on the test images")
@@ -36,7 +33,7 @@ def main():
     if (options.output / "head.pt").exists():
         parser.error(f"{options.output} already contains a head")
 
-    config = Config(options.dataset, options.parts, options.image_size, options.seed, options.hidden)
+    config = Config(options.dataset, options.parts, options.image_size, options.seed)
     try:
         config.change(options.set)
     except ValueError as error:

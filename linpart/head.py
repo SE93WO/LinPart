@@ -13,12 +13,9 @@ TOKEN_SIZE = 768  # features per token of DINOv2-B/14
 class LinPartHead(nn.Module):
     """Linear map from a token to K part logits and, in the last channel, the background logit."""
 
-    def __init__(self, parts, hidden):
+    def __init__(self, parts):
         super().__init__()
-        if hidden:
-            self.readout = nn.Sequential(nn.Linear(TOKEN_SIZE, hidden), nn.GELU(), nn.Linear(hidden, parts + 1))
-        else:
-            self.readout = nn.Linear(TOKEN_SIZE, parts + 1)
+        self.readout = nn.Linear(TOKEN_SIZE, parts + 1)
         # A second bias next to that of the linear layer. AdamW moves their sum twice as fast as a single one.
         self.slot_bias = nn.Parameter(torch.zeros(parts + 1))
 
@@ -48,6 +45,6 @@ def load_head(path, device):
     """Head and settings saved by train.py."""
     saved = torch.load(path, map_location=device, weights_only=True)
     config = Config(**saved["config"])
-    head = LinPartHead(config.parts, config.hidden).to(device)
+    head = LinPartHead(config.parts).to(device)
     head.load_state_dict(saved["state_dict"])
     return head.eval(), config

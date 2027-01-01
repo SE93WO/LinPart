@@ -11,7 +11,7 @@ def train(config, metadata, workers):
     """Trains a head on the training images. Returns the backbone, the head and the mean losses of each epoch."""
     torch.manual_seed(config.seed)
     backbone = load_backbone(config.image_size, "cuda")
-    head = LinPartHead(config.parts, config.hidden).cuda().train()
+    head = LinPartHead(config.parts).cuda().train()
     images = Images(metadata, "train", training_transform(config.image_size))
     if len(images) < config.batch_size:
         raise SystemExit(f"{len(images)} training images do not fill one batch of {config.batch_size}.")

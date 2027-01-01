@@ -12,7 +12,6 @@ class Config:
     parts: int = None               # number of part slots K, see PARTS for the defaults
     image_size: int = None          # side of the input: 518 on the bird benchmarks, 448 on the others
     seed: int = 1
-    hidden: int = 0                 # hidden units of an MLP head; 0 is the linear head
 
     # Coefficients of the six losses (Eq. 1)
     l_rec: float = 1.0              # feature reconstruction
@@ -66,7 +65,7 @@ class Config:
 
     def change(self, assignments):
         """Change settings given as text, for example ["l_cons=0", "aug_scale=(0.5, 1.5)"]."""
-        names = {field.name for field in fields(self)} - {"dataset", "parts", "image_size", "seed", "hidden"}
+        names = {field.name for field in fields(self)} - {"dataset", "parts", "image_size", "seed"}
         for assignment in assignments:
             name, _, value = assignment.partition("=")
             if name not in names:
